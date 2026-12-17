@@ -19,6 +19,7 @@ setup(
     author='Josh.Yu',
     author_email='josh.yu_8@live.com',
     license='MIT',
+    python_requires='>=3.11',
     install_requires=install_requires,
     packages=find_packages(),
     include_package_data=True,

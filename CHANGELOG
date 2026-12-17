@@ -4,6 +4,23 @@
 # includes Added / Changed / Fixed
 
 ## [2.8.0] UNRELEASED
+### Added
+- Added Chinese README
+
+### Changed
+- Upgraded all dependencies to the latest stable versions, including Pydantic v2, gRPC 1.86 and Protobuf 7
+- Replaced the unmaintained `protobuf2pydantic` with built-in schema generator `cli.schema`
+- Protobuf files are compiled by the Python interpreter which bali-cli installed in
+
+### Fixed
+- Fixed generated clients failed to parse responses which contain enum fields
+- Fixed installation from source distribution, which lost `requirements.txt`
+- Generated enums use the enum number instead of its index
+- Generated fixed32/fixed64 fields are `int` instead of `float`
+
+### Breaking changes
+- Requires Python 3.11+
+- Generated code requires protobuf>=7.37 and pydantic>=2, please regenerate clients by `bali add` and service protobuf files by `bali build`
 
 ## [2.7.0] 2023-06-28
 ### Added

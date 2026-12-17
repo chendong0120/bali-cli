@@ -1,4 +1,8 @@
 <p align="center">
+  English | <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+<p align="center">
   <img src="https://raw.githubusercontent.com/bali-framework/bali/master/docs/img/bali.png" alt='bali framework' />
 </p>
 
@@ -13,6 +17,10 @@
 
 CLI tools to simplify gRPC services and clients
 
+
+## Requirements
+
+Python 3.11+
 
 ## Cli commands 
 

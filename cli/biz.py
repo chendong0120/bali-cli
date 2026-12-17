@@ -1,5 +1,6 @@
 import os
 import re
+import sys
 from pathlib import Path
 from shutil import copyfile
 
@@ -7,6 +8,11 @@ import typer
 import decamelize
 from git import Repo
 from jinja2 import PackageLoader, Environment, select_autoescape
+
+# Commands must be executed in the environment bali-cli installed
+PYTHON = f'"{sys.executable}"'
+# Executed by path, `cli` may be shadowed by a package of user's project
+SCHEMA_GENERATOR = f'"{Path(__file__).with_name("schema.py")}"'
 
 jinja2_env = Environment(
     loader=PackageLoader("cli"),
@@ -37,7 +43,7 @@ def compile_proto_file(work_dir: Path, output_dir: Path,
     options = [f"-I{work_dir}", f"--python_out={work_dir}",
                f"--grpc_python_out={work_dir}"]
     proto_path = output_dir / proto_file_name
-    os.system(f"python -m grpc_tools.protoc {' '.join(options)} {proto_path}")
+    os.system(f"{PYTHON} -m grpc_tools.protoc {' '.join(options)} {proto_path}")
 
 
 def compile_client_file(proto_path: Path, service_name: str):
@@ -149,7 +155,7 @@ def add_service(repo_name: str, service: str, target_dir: str) -> None:
 
     compile_proto_file(work_dir, dst_dir, proto_file_name)
     compile_client_file(dst_proto_path, service)
-    os.system(f"pb2py {dst_dir / f'{service}_pb2.py'} > {dst_dir / f'{service}_schema.py'}")
+    os.system(f"{PYTHON} {SCHEMA_GENERATOR} {dst_dir / f'{service}_pb2.py'} > {dst_dir / f'{service}_schema.py'}")
     create_init_file(dst_dir.parent / "__init__.py")
     create_config_file(dst_dir.parent / "_config.py")
     create_utils_file(dst_dir.parent / "_utils.py")
@@ -169,7 +175,7 @@ def build_service() -> None:
         current_dir / "services" / "rpc",
     ]
     base_command = (
-        'python3 -m grpc_tools.protoc '
+        '{python} -m grpc_tools.protoc '
         ' -I{dir} --pyi_out={dir} --python_out={dir} --grpc_python_out={dir} {file}'
     )
 
@@ -178,7 +184,7 @@ def build_service() -> None:
             for i in filenames:
                 file = proto_dir / i
                 if file.suffix == ".proto":
-                    command = base_command.format(dir=current_dir,
+                    command = base_command.format(python=PYTHON, dir=current_dir,
                                                   file=proto_dir / i)
                     typer.echo(command)
                     os.system(command)

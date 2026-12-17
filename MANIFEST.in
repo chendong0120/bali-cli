@@ -1,1 +1,2 @@
 include cli/templates/*
+include requirements.txt

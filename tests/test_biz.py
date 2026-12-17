@@ -111,7 +111,7 @@ class TestGetNewestProtoFileToCurrentRepo:
         rmtree(self.dst_dir.parent, ignore_errors=True)
 
     def test_proto_file_equal(self):
-        biz.add_service(self.test_repo_name, self.service)
+        biz.add_service(self.test_repo_name, self.service, target_dir='')
 
         assert cmpfiles(self.source_repo_dir, self.dst_dir, f"{self.service}.proto")
         assert (self.dst_dir / f"{self.service}_pb2.py").exists()
@@ -119,7 +119,7 @@ class TestGetNewestProtoFileToCurrentRepo:
 
 
 class TestCompileClientFile:
-    base_dir = Path.cwd() / "examples" / "bali-cli-example-proto"
+    base_dir = Path.cwd() / "examples" / "proto"
     greeter_service = "greeter"
     helloworld_service = "helloworld"
     helloworld_path = base_dir / helloworld_service
